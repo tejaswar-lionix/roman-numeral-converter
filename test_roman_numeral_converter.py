@@ -104,6 +104,34 @@ class SumRomanTests(unittest.TestCase):
             sum_roman(["X", "ABC"])
 
 
+class MultiplyRomanTests(unittest.TestCase):
+    def test_multiply_roman(self):
+        from roman import multiply_roman
+
+        self.assertEqual(multiply_roman("II", 3), "VI")
+        self.assertEqual(multiply_roman("I", 3999), "MMMCMXCIX")
+
+    def test_rejects_non_positive_factor(self):
+        from roman import multiply_roman
+
+        with self.assertRaises(ValueError):
+            multiply_roman("II", 0)
+        with self.assertRaises(ValueError):
+            multiply_roman("II", -1)
+
+    def test_rejects_large_product(self):
+        from roman import multiply_roman
+
+        with self.assertRaises(ValueError):
+            multiply_roman("MMM", 2)
+
+    def test_invalid_numeral_propagates(self):
+        from roman import multiply_roman
+
+        with self.assertRaises(ValueError):
+            multiply_roman("ABC", 2)
+
+
 class CompareRomanTests(unittest.TestCase):
     def test_less_than(self):
         from roman import compare_roman

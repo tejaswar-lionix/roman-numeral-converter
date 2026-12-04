@@ -82,6 +82,16 @@ def sum_roman(values):
     return to_roman(total)
 
 
+def multiply_roman(numeral, factor):
+    """Multiply a Roman numeral by a positive integer."""
+    if not isinstance(factor, int) or factor < 1:
+        raise ValueError("factor must be a positive integer")
+    product = from_roman(numeral) * factor
+    if product > 3999:
+        raise ValueError("product exceeds 3999")
+    return to_roman(product)
+
+
 def compare_roman(left, right):
     """Compare two Roman numerals by value, returning -1, 0, or 1."""
     left_value = from_roman(left)
