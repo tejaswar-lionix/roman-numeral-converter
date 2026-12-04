@@ -20,6 +20,7 @@ python3 -c "from roman import is_valid_roman; print(is_valid_roman('MCMXCIV'))"
 - Addition with add_roman(left, right)
 - Subtraction with subtract_roman(left, right)
 - Summing iterables with sum_roman(values)
+- Multiplication with multiply_roman(numeral, factor)
 - Comparison with compare_roman(left, right)
 
 ## Tests
